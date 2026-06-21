@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Jaivignesh.s, Ronaldo.m">
+  <title>3D Android Virus Shield</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700;900&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #0a0a0f;
+      background-image: 
+        radial-gradient(circle at 25% 25%, #ff006e 0%, transparent 50%),
+        radial-gradient(circle at 75% 75%, #3a86ff 0%, transparent 50%);
+      min-height: 100vh;
+      padding: 2rem 1rem;
+      perspective: 1000px;
+    }
+    .header {
+      text-align: center;
+      margin-bottom: 4rem;
+      transform-style: preserve-3d;
+    }
+    .header h1 {
+      font-size: 4rem;
+      font-weight: 900;
+      color: #fff;
+      text-shadow: 
+        0 1px 0 #ccc, 0 2px 0 #c9c9c9, 0 3px 0 #bbb, 
+        0 4px 0 #b9b9b9, 0 5px 0 #aaa, 0 6px 1px rgba(0,0,0,.1), 
+        0 0 5px rgba(0,0,0,.1), 0 1px 3px rgba(0,0,0,.3), 
+        0 3px 5px rgba(0,0,0,.2), 0 5px 10px rgba(0,0,0,.25);
+      animation: float 3s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotateX(10deg); }
+      50% { transform: translateY(-20px) rotateX(10deg); }
+    }
+    .subtitle {
+      color: #06ffa5;
+      font-size: 1.3rem;
+      margin-top: 1rem;
+      transform: translateZ(50px);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 3rem;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    .card-3d {
+      height: 400px;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.8s;
+      cursor: pointer;
+    }
+    .card-3d:hover {
+      transform: rotateY(180deg);
+    }
+    .card-face {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      border-radius: 20px;
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+    }
+    .card-front {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+      transform: translateZ(2px);
+    }
+    .card-back {
+      background: linear-gradient(135deg, #f093fb, #f5576c);
+      color: white;
+      transform: rotateY(180deg);
+    }
+    .card-face h3 {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      font-weight: 900;
+    }
+    .card-face .icon {
+      font-size: 5rem;
+      margin-bottom: 1rem;
+      filter: drop-shadow(0 10px 20px rgba(0,0,0,0.3));
+    }
+    .card-back p {
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+    .card-back .steps {
+      text-align: left;
+      margin-top: 1rem;
+    }
+    .card-back .steps li {
+      margin: 0.5rem 0;
+      list-style: none;
+      position: relative;
+      padding-left: 1.5rem;
+    }
+    .card-back .steps li::before {
+      content: '▶';
+      position: absolute;
+      left: 0;
+      color: #06ffa5;
+    }
+    .card-1 .card-front { background: linear-gradient(135deg, #ff006e, #ff9f1c); }
+    .card-2 .card-front { background: linear-gradient(135deg, #3a86ff, #06ffa5); }
+    .card-3 .card-front { background: linear-gradient(135deg, #9b5de5, #f15bb5); }
+    .card-4 .card-front { background: linear-gradient(135deg, #00bbf9, #00f5d4); }
+    .card-5 .card-front { background: linear-gradient(135deg, #ff9f1c, #ffcb05); }
+    .card-6 .card-front { background: linear-gradient(135deg, #06ffa5, #3a86ff); }
+    .footer {
+      text-align: center;
+      margin-top: 5rem;
+      padding: 2rem;
+      color: #fff;
+      transform: translateZ(30px);
+    }
+    .credits {
+      background: linear-gradient(90deg, #ff006e, #3a86ff, #06ffa5);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: 900;
+      font-size: 1.2rem;
+    }
+    @media (max-width: 768px) {
+      .header h1 { font-size: 2.5rem; }
+      .card-3d { height: 350px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>3D VIRUS SHIELD</h1>
+    <p class="subtitle">Flip Cards To Unlock Android Protection Secrets</p>
+  </div>
+
+  <div class="grid">
+    <div class="card-3d card-1">
+      <div class="card-face card-front">
+        <div class="icon">📱</div>
+        <h3>PLAY STORE ONLY</h3>
+        <p>Tap to flip</p>
+      </div>
+      <div class="card-face card-back">
+        <h3>WHY IT MATTERS</h3>
+        <p>98% viruses come from APK files outside Play Store</p>
+        <ul class="steps">
+          <li>Delete all non-Play Store apps NOW</li>
+          <li>Settings > Security > Block Unknown Sources</li>
+          <li>Never install "WhatsApp Gold" or "GB WhatsApp"</li>
+          <li>Fake apps steal UPI pins via SMS</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card-3d card-2">
+      <div class="card-face card-front">
+        <div class="icon">🔄</div>
+        <h3>UPDATE ARMOR</h3>
+        <p>Tap to flip</p>
+      </div>
+      <div class="card-face card-back">
+        <h3>PATCH THE HOLES</h3>
+        <p>Each update closes 50+ hacker entry points</p>
+        <ul class="steps">
+          <li>Settings > System > System Update > Check</li>
+          <li>Play Store > Profile > Manage > Update All</li>
+          <li>Security Patch must be 2026-06 or newer</li>
+          <li>Turn on Auto-Update on WiFi</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card-3d card-3">
+      <div class="card-face card-front">
+        <div class="icon">🛡️</div>
+        <h3>PLAY PROTECT</h3>
+        <p>Tap to flip</p>
+      </div>
+      <div class="card-face card-back">
+        <h3>GOOGLE'S SHIELD</h3>
+        <p>Scans 125 billion apps daily. Free forever</p>
+        <ul class="steps">
+          <li>Play Store > Profile > Play Protect</li>
+          <li>Turn ON "Scan apps with Play Protect"</li>
+          <li>Turn ON "Improve harmful app detection"</li>
+          <li>Tap "Scan" button monthly</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card-3d card-4">
+      <div class="card-face card-front">
+        <div class="icon">🔍</div>
+        <h3>PERMISSION POLICE</h3>
+        <p>Tap to flip</p>
+      </div>
+      <div class="card-face card-back">
+        <h3>SPY APP DETECTOR</h3>
+        <p>Torch app needs Camera? It's malware!</p>
+        <ul class="steps">
+          <li>Settings > Privacy > Permission Manager</li>
+          <li>Check Camera, Mic, SMS, Contacts</li>
+          <li>Revoke for gaming/wallpaper apps</li>
+          <li>Deny "Draw over other apps" always</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card-3d card-5">
+      <div class="card-face card-front">
+        <div class="icon">🚫</div>
+        <h3>LINK TRAPS</h3>
+        <p>Tap to flip</p>
+      </div>
+      <div class="card-face card-back">
+        <h3>SCAM ALERT 2026</h3>
+        <p>"KYC Blocked" SMS = #1 virus in Chennai</p>
+        <ul class="steps">
+          <li>Banks NEVER send APK or links</li>
+          <li>"You won lottery" = Data stealer</li>
+          <li>"Virus detected" popup = The virus</li>
+          <li>Use Private DNS: dns.adguard.com</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card-3d card-6">
+      <div class="card-face card-front">
+        <div class="icon">💣</div>
+        <h3>FACTORY RESET</h3>
+        <p>Tap to flip</p>
+      </div>
+      <div class="card-face card-back">
+        <h3>NUCLEAR OPTION</h3>
+        <p>100% virus killer. Nothing survives</p>
+        <ul class="steps">
+          <li>Backup: Google Photos + WhatsApp to Drive</li>
+          <li>Settings > System > Reset > Erase all data</li>
+          <li>Don't restore from sketchy backups</li>
+          <li>Phone is brand new in 10 mins</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <p>Tap Cards On Mobile | Hover On Desktop</p>
+    <p class="credits">Created in 3D by Jaivignesh.s & Ronaldo.m | 2026</p>
+  </div>
+</body>
+</html>
